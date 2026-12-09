@@ -18,10 +18,9 @@ Crie um arquivo `.env` na raiz com a conexão do banco:
 DATABASE_URL=postgresql+psycopg2://usuario:senha@localhost:5432/api_python
 ```
 
-Crie as tabelas com o Alembic:
+Crie as tabelas com o Alembic (a primeira migration já vem no projeto):
 
 ```bash
-alembic revision --autogenerate -m "criar tabela users"
 alembic upgrade head
 ```
 
@@ -32,6 +31,14 @@ uvicorn app.main:app --reload
 ```
 
 Documentação automática: http://127.0.0.1:8000/docs
+
+## Como rodar com Docker
+
+```bash
+docker compose up --build
+```
+
+A API fica em http://localhost:7000 (documentação em http://localhost:7000/docs) e o Postgres em localhost:5545 (usuário `postgres`, senha `postgres`, banco `api_python`).
 
 ## Endpoints
 
